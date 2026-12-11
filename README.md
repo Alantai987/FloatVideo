@@ -20,6 +20,10 @@
   <img src="https://img.shields.io/badge/License-MIT-22C55E" alt="MIT License" />
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" width="820" alt="FloatVideo 演示动画：全屏悬浮、一键贴边休眠、光学大字、沉浸满屏、四角停靠与鼠标穿透" />
+</p>
+
 ---
 
 ## 为什么做 FloatVideo？
