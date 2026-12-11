@@ -1,0 +1,42 @@
+name: Build & Release macOS Universal
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Universal macOS App (arm64 + x86_64)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            VERSION="1.0.0"
+          fi
+          chmod +x scripts/build.sh
+          bash scripts/build.sh --arch universal --version "$VERSION"
+          lipo -info dist/FloatVideo.app/Contents/MacOS/FloatVideo
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloatVideo-macOS-universal
+          path: dist/FloatVideo-v*-macOS-universal.zip
+
+      - name: Create GitHub Release on tag push
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/FloatVideo-v*-macOS-universal.zip
+          generate_release_notes: true

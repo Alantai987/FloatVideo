@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Build outputs
+dist/
+.build/
+*.zip
+*.dmg
+*.app/
+
+# IDE / Xcode
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+.vscode/
+.idea/
